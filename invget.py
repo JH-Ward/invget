@@ -1,3 +1,14 @@
+"""
+invget.py
+
+Creates Asana tasks with machine info as a sort of off-label inventory
+- Scrapes info from PCs: ip, mac, service tag, specs
+- User input required for name (generally) and location, which is enum for me
+- Checks for duplicates and creates/updates Asana project, with csv as backup
+
+Author: JH-Ward
+"""
+
 import os
 import json
 import socket
@@ -34,6 +45,21 @@ opts = {
 
 # ---------- helpers ----------
 def find_existing_task(address):
+    """
+    checks for duplicates in the Asana project
+
+    Parameters
+    ----------
+    address : str
+        MAC address, this is what is compared for duplicate detection.
+
+    Returns
+    -------
+    item['gid']: str
+        gid for the duplicate task found. If none, returns none
+
+    """
+
     try:
         tasks = tasks_api_instance.get_tasks_for_project(PROJECT_GID, opts)
         for item in tasks:
